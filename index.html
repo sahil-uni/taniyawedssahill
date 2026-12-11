@@ -610,7 +610,7 @@ const events=[
    about:"A night with a DJ, a bar, good food and all the friends and cousins who have waited all year for Taniya's wedding party.",
    exp:["DJ and dance floor", "Cocktails, mocktails and live counters", "Surprise performances by the bride's squad"],
    dress:{sw:[["#111111","Black"],["#1d2a5a","Midnight blue"],["#c0c4cc","Silver"],["#6a1b9a","Deep plum"]],tip:"Glam and Indo-western: sequins, shimmer, suits and cocktail gowns. Dark and metallic shades shine at night."}},
-  {d:15,wk:"Mon",pl:"home",n:"Mehndi",img:"mehndi.webp",full:true,h:"मेहंदी",c:"#5f9a3c",tune:"mehndi",tn:"Mehndi dholki",
+  {d:15,wk:"Mon",pl:"home",n:"Mehndi",img:"mehndi.webp",noScene:true,h:"मेहंदी",c:"#5f9a3c",tune:"mehndi",tn:"Mehndi dholki",
    one:"Henna for the bride, dholki, folk songs and a garden full of colour.",
    about:"A relaxed, colourful day. Taniya's bridal mehndi, mehndi artists for everyone, dholki and folk songs sung by the aunties, and a few teasing songs about the groom.",
    exp:["Bridal mehndi for Taniya", "Mehndi artists for all guests", "Dholki, folk songs and giddha"],
@@ -761,7 +761,7 @@ const renderStops=()=>{$("stops").innerHTML=events.map((e,i)=>`<article class="s
 <p class="meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>${esc(PLACES[e.pl]?PN(e.pl):"")}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>${esc(TMS(e))}</span></p></div>
 <span class="vbtn"><span class="taphere" aria-hidden="true">${esc(T("taphere"))}</span><span class="vt" data-v="${esc(T("view"))}" data-h="${esc(T("hide"))}"></span><span class="chev" aria-hidden="true">⌄</span></span></button>
 <div class="panel" id="p-${i}" role="region"><div><div class="pin${e.noDress?" solo":""}">
-<div class="scene${e.full?" full":""}" aria-hidden="true"><svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid meet">${SCENES[e.tune]||""}</svg>${e.img?`<img class="sceneimg${e.img2?" l":""}" src="${e.img}" alt="">${e.img2?`<img class="sceneimg r" src="${e.img2}" alt="">`:""}`:""}</div>
+<div class="scene${e.full?" full":""}" aria-hidden="true"><svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid meet">${e.noScene?"":(SCENES[e.tune]||"")}</svg>${e.img?`<img class="sceneimg${e.img2?" l":""}" src="${e.img}" alt="">${e.img2?`<img class="sceneimg r" src="${e.img2}" alt="">`:""}`:""}</div>
 <div><p>${esc(EF(e,i,"about"))}</p>
 <dl class="facts"><dt>${T("date")}</dt><dd>${fmtLong(e.d)}</dd><dt>${T("time")}</dt><dd>${esc(TM(e,"tba"))}</dd><dt>${T("place")}</dt><dd class="placedd">${PLACES[e.pl]?`<span>${esc(PN(e.pl))}</span>${PLACES[e.pl].u?`<a class="dir" href="${PLACES[e.pl].u}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5z" fill="currentColor"/></svg>${T("directions")}</a>`:""}`:T("tba")}</dd></dl>
 <ul>${EF(e,i,"exp").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
