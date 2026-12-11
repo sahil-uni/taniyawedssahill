@@ -610,7 +610,7 @@ const events=[
    about:"A night with a DJ, a bar, good food and all the friends and cousins who have waited all year for Taniya's wedding party.",
    exp:["DJ and dance floor", "Cocktails, mocktails and live counters", "Surprise performances by the bride's squad"],
    dress:{sw:[["#111111","Black"],["#1d2a5a","Midnight blue"],["#c0c4cc","Silver"],["#6a1b9a","Deep plum"]],tip:"Glam and Indo-western: sequins, shimmer, suits and cocktail gowns. Dark and metallic shades shine at night."}},
-  {d:15,wk:"Mon",pl:"home",n:"Mehndi",img:"mehndi.webp",noScene:true,h:"मेहंदी",c:"#5f9a3c",tune:"mehndi",tn:"Mehndi dholki",
+  {d:15,wk:"Mon",pl:"home",n:"Mehndi",img:"mehndi.webp",scene:"mehndibg",h:"मेहंदी",c:"#5f9a3c",tune:"mehndi",tn:"Mehndi dholki",
    one:"Henna for the bride, dholki, folk songs and a garden full of colour.",
    about:"A relaxed, colourful day. Taniya's bridal mehndi, mehndi artists for everyone, dholki and folk songs sung by the aunties, and a few teasing songs about the groom.",
    exp:["Bridal mehndi for Taniya", "Mehndi artists for all guests", "Dholki, folk songs and giddha"],
@@ -743,6 +743,19 @@ ${["#e0607e","#d9a530","#5f9a3c","#1f5fae","#8a5cc9","#e0607e","#d9a530","#1f5fa
 
 ${heart(90,"#e0607e",0)}${heart(310,"#e0607e",1)}${heart(60,"#c2415f",2)}${heart(120,"#f3b3c2",1.5)}${heart(340,"#f3b3c2",.5)}`
 };
+/* Mehndi background: toran, henna mandalas, henna bowl & cone, dholki, falling petals */
+const mandala=(x,y,r,d)=>{let p="";for(let k=0;k<12;k++){const a=k*30;p+=`<path style="transform-box:view-box" transform="rotate(${a})" d="M0 ${-r*.42} q${r*.13} ${-r*.3} 0 ${-r*.58} q${-r*.13} ${r*.28} 0 ${r*.58}z"/>`;}
+  let dots="";for(let k=0;k<24;k++){const a=k/24*Math.PI*2;dots+=`<circle cx="${(Math.cos(a)*r*1.08).toFixed(1)}" cy="${(Math.sin(a)*r*1.08).toFixed(1)}" r="1.4"/>`;}
+  return `<g transform="translate(${x} ${y})" opacity=".55"><g class="spin" style="animation-duration:${d}s"><g fill="none" stroke="#8a3b12" stroke-width="1.6">${p}<circle r="${r*.38}"/><circle r="${r*.24}"/><circle r="${r}" stroke-dasharray="3 4"/></g><g fill="#8a3b12">${dots}<circle r="3"/></g></g></g>`;};
+SCENES.mehndibg=`<rect x="-400" y="155" width="1200" height="25" fill="#dfeccf"/>
+${mandala(40,92,46,40)}${mandala(360,92,46,46)}${mandala(-80,60,34,36)}${mandala(480,60,34,42)}
+<path d="M-260 4 Q200 70 660 4" fill="none" stroke="#5f9a3c" stroke-width="2"/>
+${Array.from({length:27},(_,k)=>{const x=-250+k*34,t=(x+260)/920,y=4+66*4*t*(1-t)*.5;return `<g transform="translate(${x} ${y.toFixed(1)})">${k%3==1?`<path d="M0 4 q-6 10 0 18 q6 -8 0 -18z" fill="#3f7a35"/>`:""}<circle class="sw2" r="${k%2?7:8.5}" fill="${k%2?"#f6c400":"#f28c28"}" style="animation-delay:${k*.12}s"/><circle r="2.6" fill="#fff1bf"/></g>`;}).join("")}
+<g transform="translate(-30 0)"><path d="M0 140 h66 q-6 22 -33 22 q-27 0 -33 -22z" fill="#c2541a"/><ellipse cx="33" cy="140" rx="33" ry="7" fill="#e0b04a"/><ellipse cx="33" cy="139" rx="27" ry="5" fill="#5b3a16"/>
+<g transform="translate(46 96)"><g class="cone"><path d="M0 0 l12 -4 l18 60 l-7 3z" fill="#4a2c14"/><path d="M23 59 l7 -3 l2 10z" fill="#2b170a"/><path d="M0 0 l12 -4" stroke="#d9a530" stroke-width="3"/></g></g></g>
+<g transform="translate(395 118)"><rect x="0" y="0" width="70" height="38" rx="18" fill="#c2415f"/><rect x="10" y="0" width="50" height="38" fill="#e0607e"/><g stroke="#d9a530" stroke-width="2"><path d="M10 0 L24 38 L38 0 L52 38 L60 10"/></g><ellipse cx="2" cy="19" rx="6" ry="18" fill="#f3d9a0"/><ellipse cx="68" cy="19" rx="6" ry="18" fill="#f3d9a0"/></g>
+${[-160,-90,-20,60,140,230,300,380,450,520].map((x,k)=>`<g transform="translate(${x} 0)"><path class="fall" d="M0 0 q6 -8 12 0 q-6 8 -12 0z" fill="${["#f28c28","#f6c400","#e0607e"][k%3]}" style="animation-delay:${(k*.6)%3.5}s;animation-duration:${3.4+(k%3)*.6}s"/></g>`).join("")}
+${star(100,40,"#d9a530",.2)}${star(300,38,"#e0607e",1.1)}`;
 /* event times (24h in the data, shown per language) */
 const clk=s=>{const[H,M]=s.split(":").map(Number);if(LANG==="de")return `${H}:${String(M).padStart(2,"0")} Uhr`;
   const h12=H%12||12,mm=String(M).padStart(2,"0");if(LANG==="hi")return `${H<12?"सुबह":H<16?"दोपहर":H<19?"शाम":"रात"} ${h12}:${mm}`;return `${h12}:${mm} ${H<12?"am":"pm"}`;};
@@ -761,7 +774,7 @@ const renderStops=()=>{$("stops").innerHTML=events.map((e,i)=>`<article class="s
 <p class="meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>${esc(PLACES[e.pl]?PN(e.pl):"")}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>${esc(TMS(e))}</span></p></div>
 <span class="vbtn"><span class="taphere" aria-hidden="true">${esc(T("taphere"))}</span><span class="vt" data-v="${esc(T("view"))}" data-h="${esc(T("hide"))}"></span><span class="chev" aria-hidden="true">⌄</span></span></button>
 <div class="panel" id="p-${i}" role="region"><div><div class="pin${e.noDress?" solo":""}">
-<div class="scene${e.full?" full":""}" aria-hidden="true"><svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid meet">${e.noScene?"":(SCENES[e.tune]||"")}</svg>${e.img?`<img class="sceneimg${e.img2?" l":""}" src="${e.img}" alt="">${e.img2?`<img class="sceneimg r" src="${e.img2}" alt="">`:""}`:""}</div>
+<div class="scene${e.full?" full":""}" aria-hidden="true"><svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid meet">${SCENES[e.scene||e.tune]||""}</svg>${e.img?`<img class="sceneimg${e.img2?" l":""}" src="${e.img}" alt="">${e.img2?`<img class="sceneimg r" src="${e.img2}" alt="">`:""}`:""}</div>
 <div><p>${esc(EF(e,i,"about"))}</p>
 <dl class="facts"><dt>${T("date")}</dt><dd>${fmtLong(e.d)}</dd><dt>${T("time")}</dt><dd>${esc(TM(e,"tba"))}</dd><dt>${T("place")}</dt><dd class="placedd">${PLACES[e.pl]?`<span>${esc(PN(e.pl))}</span>${PLACES[e.pl].u?`<a class="dir" href="${PLACES[e.pl].u}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5z" fill="currentColor"/></svg>${T("directions")}</a>`:""}`:T("tba")}</dd></dl>
 <ul>${EF(e,i,"exp").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
