@@ -94,6 +94,7 @@ border-left:6px solid var(--c);transition:transform .4s,box-shadow .4s}
 .scene{position:relative}
 .scene svg{display:block;width:100%;height:100%}
 .sceneimg.off{transform:translateX(-35%)}
+.sceneimg.l{height:92%;transform:translateX(-96%)}.sceneimg.r{height:92%;transform:translateX(-4%)}
 .sceneimg{position:absolute;left:50%;bottom:0;height:96%;transform:translateX(-50%);filter:drop-shadow(0 8px 12px rgba(0,0,0,.25))}
 .scene *{transform-box:fill-box}
 .stop:not(.open) .scene *{animation-play-state:paused!important}
@@ -613,7 +614,7 @@ const SONGS={
 };
 const PLACES={home:{n:"Home",s:"Taniya's home, Jammu",u:""},baraat:{n:"Sunny Green Orchid",s:"Welcoming the baraat: milni, jaimala and pheras",u:"https://www.google.com/maps/place//data=!4m2!3m1!1s0x391e9dfbf4bc575f:0xe8a06e37ea00ce0b"}};
 const events=[
-  {d:8,wk:"Mon",pl:"home",n:"Satsang",t:"12:00",img:"bride-satsang.webp",h:"सत्संग",c:"#d9a530",tune:"satsang",tn:"Bhajan of light",
+  {d:8,wk:"Mon",pl:"home",n:"Satsang",t:"12:00",img:"ganesha.webp",img2:"bride-satsang.webp",h:"सत्संग",c:"#d9a530",tune:"satsang",tn:"Bhajan of light",
    one:"A peaceful afternoon of bhajans and blessings to begin the celebrations.",
    about:"We begin with gratitude. Family and friends gather for satsang: devotional songs, prayers and the blessings of our elders for Taniya, followed by prasad together.",
    exp:["Bhajans and kirtan with the family", "Blessings from elders for Taniya", "Prasad and langar-style lunch"],
@@ -708,7 +709,7 @@ const conf=(x,c,d)=>`<rect class="fall" x="${x}" y="-10" width="6" height="10" r
 const splash=(dx,c,d,r,cx)=>`<circle class="spl" cx="${cx||200}" cy="124" r="${r||6}" fill="${c}" style="--dx:${dx}px;animation-delay:${d}s"/>`;
 const SCENES={
 satsang:`<rect x="-400" y="150" width="1200" height="30" fill="#f3e2b8"/>
-${diya(70)}${diya(330)}${note(110,"#d9a530",0)}${note(95,"#e0607e",1)}${note(300,"#5f9a3c",2,26)}${note(315,"#1f5fae",.5)}${note(120,"#e0607e",2.4,18)}`,
+${diya(-20)}${diya(420)}${note(-60,"#d9a530",0)}${note(-75,"#e0607e",1)}${note(440,"#5f9a3c",2,26)}${note(455,"#1f5fae",.5)}${note(-45,"#e0607e",2.4,18)}`,
 shagun:`<rect x="-400" y="152" width="1200" height="28" fill="#fbd9e0"/>
 <g transform="translate(-14 76) scale(.47)" style="transform-box:view-box"><ellipse cx="160" cy="140" rx="96" ry="20" fill="#c9952f"/><ellipse cx="160" cy="133" rx="84" ry="15" fill="#f3d27a"/>
 <g fill="#f2a33a"><circle cx="118" cy="124" r="10"/><circle cx="140" cy="122" r="10"/><circle cx="129" cy="108" r="10"/></g><g fill="#ffd28a"><circle cx="115" cy="121" r="3"/><circle cx="137" cy="119" r="3"/><circle cx="126" cy="105" r="3"/></g>
@@ -779,7 +780,7 @@ const renderStops=()=>{$("stops").innerHTML=events.map((e,i)=>`<article class="s
 <p class="meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>${esc(PLACES[e.pl]?PN(e.pl):"")}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>${esc(TMS(e))}</span></p></div>
 <span class="vbtn"><span class="taphere" aria-hidden="true">${esc(T("taphere"))}</span><span class="vt" data-v="${esc(T("view"))}" data-h="${esc(T("hide"))}"></span><span class="chev" aria-hidden="true">⌄</span></span></button>
 <div class="panel" id="p-${i}" role="region"><div><div class="pin${e.noDress?" solo":""}">
-<div class="scene${e.full?" full":""}" aria-hidden="true"><svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid meet">${SCENES[e.tune]||""}</svg>${e.img?`<img class="sceneimg" src="${e.img}" alt="">`:""}</div>
+<div class="scene${e.full?" full":""}" aria-hidden="true"><svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid meet">${SCENES[e.tune]||""}</svg>${e.img?`<img class="sceneimg${e.img2?" l":""}" src="${e.img}" alt="">${e.img2?`<img class="sceneimg r" src="${e.img2}" alt="">`:""}`:""}</div>
 <div><p>${esc(EF(e,i,"about"))}</p>
 <dl class="facts"><dt>${T("date")}</dt><dd>${fmtLong(e.d)}</dd><dt>${T("time")}</dt><dd>${esc(TM(e,"tba"))}</dd><dt>${T("place")}</dt><dd class="placedd">${PLACES[e.pl]?`<span>${esc(PN(e.pl))}</span>${PLACES[e.pl].u?`<a class="dir" href="${PLACES[e.pl].u}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5z" fill="currentColor"/></svg>${T("directions")}</a>`:""}`:T("tba")}</dd></dl>
 <ul>${EF(e,i,"exp").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
