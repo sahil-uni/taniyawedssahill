@@ -463,6 +463,7 @@ span.vname::after{content:none!important}
 .scene.full{height:auto;background:none}
 .scene.full svg{display:none}
 .scene.full .sceneimg{position:static;display:block;transform:none!important;width:100%;height:auto;max-height:460px;max-width:460px;margin:0 auto;object-fit:cover;object-position:50% 25%;filter:none;border-radius:18px}
+.vaddr{margin:0 0 10px;font-weight:700;color:var(--ink);font-size:16px}
 </style>
 </head>
 <body>
@@ -593,7 +594,7 @@ const SONGS={
   baraat:   {file:"songs/baraat.mp3",    title:""},
   reception:{file:"songs/reception.mp3", title:""}
 };
-const PLACES={home:{n:"Home",s:"Taniya's home, Jammu",u:""},baraat:{n:"Sunny Green Orchid",s:"Welcoming the baraat: milni, jaimala and pheras",u:"https://www.google.com/maps/place//data=!4m2!3m1!1s0x391e9dfbf4bc575f:0xe8a06e37ea00ce0b"}};
+const PLACES={home:{n:"Home",s:"Taniya's home, Jammu",addr:"Nathwal, Jammu, Jammu and Kashmir 181203",u:"https://www.google.com/maps/search/?api=1&query=Nathwal%2C%20Jammu%2C%20Jammu%20and%20Kashmir%20181203"},baraat:{n:"Sunny Green Orchid",s:"Welcoming the baraat: milni, jaimala and pheras",u:"https://www.google.com/maps/place//data=!4m2!3m1!1s0x391e9dfbf4bc575f:0xe8a06e37ea00ce0b"}};
 const events=[
   {d:8,wk:"Mon",pl:"home",n:"Satsang",t:"11:00",te:"15:00",img:"bride-satsang.webp",img2:"ganesha.webp",h:"सत्संग",c:"#d9a530",tune:"satsang",tn:"Bhajan of light",
    one:"A peaceful afternoon of bhajans and blessings to begin the celebrations.",
@@ -610,7 +611,7 @@ const events=[
    about:"A night with a DJ, a bar, good food and all the friends and cousins who have waited all year for Taniya's wedding party.",
    exp:["DJ and dance floor", "Cocktails, mocktails and live counters", "Surprise performances by the bride's squad"],
    dress:{sw:[["#111111","Black"],["#1d2a5a","Midnight blue"],["#c0c4cc","Silver"],["#6a1b9a","Deep plum"]],tip:"Glam and Indo-western: sequins, shimmer, suits and cocktail gowns. Dark and metallic shades shine at night."}},
-  {d:15,wk:"Mon",pl:"home",n:"Mehndi",img:"mehndi.webp",scene:"mehndibg",h:"मेहंदी",c:"#5f9a3c",tune:"mehndi",tn:"Mehndi dholki",
+  {d:15,wk:"Mon",pl:"home",n:"Mehndi",t:"16:00",img:"mehndi.webp",scene:"mehndibg",h:"मेहंदी",c:"#5f9a3c",tune:"mehndi",tn:"Mehndi dholki",
    one:"Henna for the bride, dholki, folk songs and a garden full of colour.",
    about:"A relaxed, colourful day. Taniya's bridal mehndi, mehndi artists for everyone, dholki and folk songs sung by the aunties, and a few teasing songs about the groom.",
    exp:["Bridal mehndi for Taniya", "Mehndi artists for all guests", "Dholki, folk songs and giddha"],
@@ -660,7 +661,7 @@ const VNOTE={home:"Most of the family functions happen at Taniya's home. Come ea
 const VC={home:"#5f9a3c",baraat:"#e0607e",reception:"#1f5fae"};
 const renderVenues=()=>{$("vboxes").innerHTML=["home","baraat"].map(k=>{const P=PLACES[k],evs=events.filter(e=>e.pl===k);
   return `<article class="vbox vcard" style="--c:${VC[k]}"><div class="vtop">${ICON[k]}<h3>${P.u?`<a class="vname" href="${P.u}" target="_blank" rel="noopener">${esc(PN(k))}</a>`:`<span class="vname">${esc(PN(k))}</span>`}</h3></div>
-  <p class="vn">${esc(T("vnote_"+k))}</p>
+  ${P.addr?`<p class="vaddr">📍 ${esc(P.addr)}</p>`:""}<p class="vn">${esc(T("vnote_"+k))}</p>
   ${P.u?`<a class="btn solid" href="${P.u}" target="_blank" rel="noopener">${T("maps")}</a>`:`<p class="soonaddr">${esc(T("addr_soon"))}</p>`}</article>`;}).join("");};renderVenues();
 
 /* personal greeting from #hash */
